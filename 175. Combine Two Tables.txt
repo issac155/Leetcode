@@ -1,0 +1,21 @@
+# Write your MySQL query statement below
+SELECT
+p.firstName,
+p.lastName,
+a.city,
+a.state
+FROM  Person p
+LEFT JOIN Address a ON
+p.personId = a.personId;
+
+
+Explanation
+
+1. SELECT – Choose which columns you want.
+2. p.firstName – Get first name from Person.
+3. p.lastName – Get last name from Person.
+4. a.city – Get city from Address.
+5. a.state – Get state from Address.
+6. FROM Person p – Take Person as the main table. p is its short name (alias).
+7. LEFT JOIN Address a – Connect Address table. a is its short name.
+8. ON p.personId = a.personId – Match both tables using personId.
