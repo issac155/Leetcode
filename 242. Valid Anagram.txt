@@ -1,0 +1,53 @@
+```java
+class Solution {
+    public boolean isAnagram(String s, String t) {
+
+        // Step 1: Check both string lengths
+        // Different length means not an anagram
+        if (s.length() != t.length()) {
+            return false;
+        }
+
+        // Step 2: Create an array of size 26
+        // Each index represents one English alphabet
+        int[] arr = new int[26];
+
+        // Step 3: Count characters in first string
+        for (char a : s.toCharArray()) {
+
+            // Find character index and increase count
+            arr[a - 'a']++;
+        }
+
+        // Step 4: Decrease count using second string
+        for (char b : t.toCharArray()) {
+
+            // Find character index and decrease count
+            arr[b - 'a']--;
+        }
+
+        // Step 5: Check whether all counts are zero
+        for (int i = 0; i < 26; i++) {
+
+            // If any count is not zero, return false
+            if (arr[i] != 0) {
+                return false;
+            }
+        }
+
+        // Step 6: All character counts match
+        return true;
+    }
+}
+```
+
+### Complexity
+- Time Complexity: O(n)
+- Space Complexity: O(1)
+
+### Important concepts
+- `toCharArray()` → Converts string into character array.
+- `a - 'a'` → Finds array index.
+- `++` → Increases count.
+- `--` → Decreases count.
+- `arr[i] != 0` → Checks whether character counts mismatch.
