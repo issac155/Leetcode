@@ -1,0 +1,399 @@
+# LeetCode 258 – Add Digits (Java)
+
+## 1. Problem Explanation
+
+Given an integer, repeatedly add all its digits until the result becomes a single-digit number.
+
+Example:
+
+Input: `38`
+
+Step 1:
+3 + 8 = 11
+
+Step 2:
+1 + 1 = 2
+
+Output: `2`
+
+The answer must contain only one digit (0 to 9).
+
+---
+
+## 2. Important Java Concepts
+
+### A. What is a while loop?
+
+A while loop is used to execute a block of code repeatedly as long as the given condition is TRUE.
+
+Syntax:
+
+```java
+while (condition) {
+    // Code to execute
+}
+```
+
+How it works:
+
+1. Java checks the condition.
+2. If TRUE, Java executes the code inside the loop.
+3. After execution, Java checks the condition again.
+4. If FALSE, the loop stops.
+
+Example:
+
+```java
+int num = 5;
+
+while (num > 0) {
+    System.out.println(num);
+    num--;
+}
+```
+
+Output:
+
+```text
+5
+4
+3
+2
+1
+```
+
+The loop stops when num becomes 0.
+
+### B. What is the modulus operator (%)?
+
+The modulus operator returns the remainder after division.
+
+Example:
+
+```java
+int num = 38;
+
+System.out.println(num % 10);
+```
+
+Output: `8`
+
+Explanation:
+
+38 / 10 = 3 remainder 8.
+
+Therefore:
+
+`38 % 10 = 8`
+
+We use `% 10` to get the last digit of a number.
+
+### C. What is integer division (/)?
+
+Integer division removes the last digit when dividing by 10.
+
+Example:
+
+```java
+int num = 38;
+
+System.out.println(num / 10);
+```
+
+Output: `3`
+
+Another example:
+
+`456 / 10 = 45`
+
+We use `/ 10` to remove the last digit.
+
+### Remember:
+
+| Operator | Purpose | Example |
+|---|---|---|
+| `% 10` | Get last digit | 38 % 10 = 8 |
+| `/ 10` | Remove last digit | 38 / 10 = 3 |
+
+---
+
+## 3. Complete Java Solution
+
+```java
+class Solution {
+
+    public int addDigits(int num) {
+
+        while (num >= 10) {
+
+            int sum = 0;
+
+            while (num > 0) {
+
+                int digit = num % 10;
+
+                sum = sum + digit;
+
+                num = num / 10;
+            }
+
+            num = sum;
+        }
+
+        return num;
+    }
+}
+```
+
+---
+
+## 4. Explanation of the Two Loops
+
+This solution contains TWO while loops.
+
+### Outer Loop
+
+```java
+while (num >= 10)
+```
+
+Purpose: To check whether the number contains more than one digit.
+
+Examples:
+
+- num = 38 → TRUE (execute loop)
+- num = 11 → TRUE (execute loop)
+- num = 2 → FALSE (stop loop)
+
+The outer loop repeats until we get a single-digit number.
+
+### Inner Loop
+
+```java
+while (num > 0)
+```
+
+Purpose: To extract every digit from the number and calculate their sum.
+
+For example, if num = 38:
+
+- First iteration extracts 8.
+- Second iteration extracts 3.
+- When num becomes 0, the inner loop stops.
+
+---
+
+## 5. Dry Run – Step-by-Step Execution
+
+Input:
+
+```java
+num = 38;
+```
+
+### First Outer Loop
+
+Condition:
+
+```java
+38 >= 10  // TRUE
+```
+
+Enter the outer loop.
+
+Initially:
+
+```java
+int sum = 0;
+```
+
+### First Inner Loop Iteration
+
+```java
+digit = num % 10;
+```
+
+`38 % 10 = 8`
+
+Now:
+
+```java
+sum = sum + digit;
+sum = 0 + 8;
+sum = 8;
+```
+
+Remove the last digit:
+
+```java
+num = num / 10;
+num = 38 / 10;
+num = 3;
+```
+
+### Second Inner Loop Iteration
+
+Condition:
+
+```java
+3 > 0  // TRUE
+```
+
+Extract the digit:
+
+```java
+digit = 3 % 10;
+digit = 3;
+```
+
+Add it:
+
+```java
+sum = 8 + 3;
+sum = 11;
+```
+
+Remove the digit:
+
+```java
+num = 3 / 10;
+num = 0;
+```
+
+### Third Inner Loop Check
+
+```java
+0 > 0  // FALSE
+```
+
+The inner loop stops.
+
+Now the values are:
+
+```text
+num = 0
+sum = 11
+```
+
+### Important Line
+
+```java
+num = sum;
+```
+
+This statement assigns the value of sum to num.
+
+Before assignment:
+
+```text
+num = 0
+sum = 11
+```
+
+After assignment:
+
+```text
+num = 11
+```
+
+Now Java returns to the outer loop.
+
+### Second Outer Loop
+
+Condition:
+
+```java
+11 >= 10  // TRUE
+```
+
+Enter the outer loop again.
+
+Reset sum:
+
+```java
+int sum = 0;
+```
+
+The inner loop extracts the digits of 11.
+
+First iteration:
+
+```text
+digit = 1
+sum = 1
+num = 1
+```
+
+Second iteration:
+
+```text
+digit = 1
+sum = 2
+num = 0
+```
+
+Inner loop stops.
+
+Assign:
+
+```java
+num = sum;
+num = 2;
+```
+
+### Third Outer Loop Check
+
+```java
+2 >= 10  // FALSE
+```
+
+Outer loop stops.
+
+Finally:
+
+```java
+return num;
+```
+
+Output:
+
+```text
+2
+```
+
+---
+
+## 6. Complete Execution Summary
+
+| Stage | num | sum | Action |
+|---|---:|---:|---|
+| Start | 38 | - | Initial number |
+| Inner loop 1 | 3 | 8 | Extract 8 |
+| Inner loop 2 | 0 | 11 | Extract 3 |
+| After inner loop | 11 | 11 | num = sum |
+| Inner loop 1 | 1 | 1 | Extract 1 |
+| Inner loop 2 | 0 | 2 | Extract 1 |
+| After inner loop | 2 | 2 | num = sum |
+| Final check | 2 | - | Stop outer loop |
+
+Final Answer: `2`
+
+---
+
+## 7. Important Things to Remember
+
+1. Outer loop checks whether the number has more than one digit.
+2. Inner loop extracts digits one by one.
+3. `% 10` gets the last digit.
+4. `/ 10` removes the last digit.
+5. `sum` stores the total of the extracted digits.
+6. `num = sum` puts the new sum back into num.
+7. The outer loop repeats until num becomes a single digit.
+
+## 8. Time and Space Complexity
+
+Time Complexity: O(log n)
+
+Space Complexity: O(1)
+
+The algorithm uses only a few variables and does not require additional data structures.
