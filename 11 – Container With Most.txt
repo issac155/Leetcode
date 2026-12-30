@@ -1,0 +1,202 @@
+# LeetCode 11 – Container With Most Water
+
+## 1. Problem
+Given an integer array `height`, find two lines that can hold the maximum amount of water.
+
+## 2. Approach – Two Pointers
+
+We use two pointers:
+- `left` starts at index 0.
+- `right` starts at the last index.
+- `ans` stores the maximum water area.
+
+## 3. Complete Java Code
+
+```java
+class Solution {
+    public int maxArea(int[] height) {
+
+        int left = 0;
+        int right = height.length - 1;
+        int ans = 0;
+
+        while (left < right) {
+
+            int h = Math.min(height[left], height[right]);
+
+            int width = right - left;
+
+            int area = h * width;
+
+            ans = Math.max(ans, area);
+
+            if (height[left] < height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+        return ans;
+    }
+}
+```
+
+## 4. Explanation in Tamil
+
+### Step 1: Initialize pointers
+
+```java
+int left = 0;
+int right = height.length - 1;
+int ans = 0;
+```
+
+- left = முதல் index.
+- right = கடைசி index.
+- ans = அதிகபட்ச area சேமிக்க.
+
+### Step 2: While Loop
+
+```java
+while (left < right)
+```
+
+இரண்டு pointers ஒன்றை ஒன்று சந்திக்கும் வரை loop இயங்கும்.
+
+### Step 3: Find Minimum Height
+
+```java
+int h = Math.min(height[left], height[right]);
+```
+
+இரண்டு height-ல் சிறிய height-ஐ எடுத்துக்கொள்கிறோம்.
+
+ஏன்?
+
+சிறிய wall தான் தண்ணீரின் உயரத்தைக் கட்டுப்படுத்தும். அதனால் தண்ணீர் சிறிய wall-ஐ தாண்டி நிரம்ப முடியாது.
+
+Example:
+left = 3
+right = 8
+
+h = 3
+
+### Step 4: Calculate Width
+
+```java
+int width = right - left;
+```
+
+இரண்டு pointers-க்கு இடையிலான distance.
+
+Example:
+left = 1
+right = 6
+
+width = 6 - 1 = 5
+
+### Step 5: Calculate Area
+
+```java
+int area = h * width;
+```
+
+Formula:
+
+Area = Height × Width
+
+Example:
+h = 3
+width = 5
+
+area = 3 × 5 = 15
+
+### Step 6: Update Maximum Area
+
+```java
+ans = Math.max(ans, area);
+```
+
+தற்போதைய area மற்றும் ஏற்கனவே கிடைத்த maximum area இரண்டையும் compare செய்கிறோம்.
+
+பெரிய value-ஐ ans-ல் சேமிக்கிறோம்.
+
+### Step 7: Move Pointers
+
+```java
+if (height[left] < height[right]) {
+    left++;
+} else {
+    right--;
+}
+```
+
+- Left height சிறியதாக இருந்தால் left++.
+- Right height சிறியதாகவோ அல்லது சமமாகவோ இருந்தால் right--.
+
+ஏன்?
+
+சிறிய height தான் தண்ணீரின் அளவைக் கட்டுப்படுத்துகிறது. எனவே அந்த pointer-ஐ நகர்த்தி பெரிய height கிடைக்குமா என்று பார்க்கிறோம்.
+
+IMPORTANT:
+right++ தவறு. அது array-க்கு வெளியே செல்லலாம்.
+right-- தான் சரியானது.
+
+### Step 8: Return Answer
+
+```java
+return ans;
+```
+
+அதிகபட்ச water area-வை return செய்கிறது.
+
+## 5. Dry Run
+
+Input:
+
+```java
+height = [1,8,6,2,5,4,8,3,7]
+```
+
+| Left | Right | Height | Width | Area | ans |
+|---|---|---|---|---|---|
+| 0 | 8 | 1 | 8 | 8 | 8 |
+| 1 | 8 | 7 | 7 | 49 | 49 |
+| 1 | 7 | 3 | 6 | 18 | 49 |
+| 1 | 6 | 8 | 5 | 40 | 49 |
+| 1 | 5 | 4 | 4 | 16 | 49 |
+| 1 | 4 | 5 | 3 | 15 | 49 |
+| 1 | 3 | 2 | 2 | 4 | 49 |
+| 1 | 2 | 6 | 1 | 6 | 49 |
+
+Output:
+
+```java
+49
+```
+
+## 6. Complexity
+
+Time Complexity: O(n)
+- Array-ஐ ஒருமுறை scan செய்கிறோம்.
+
+Space Complexity: O(1)
+- Extra array அல்லது collection பயன்படுத்தவில்லை.
+
+## 7. Important Points to Remember
+
+1. Use Two Pointers.
+2. Start left from 0.
+3. Start right from last index.
+4. Find minimum height using Math.min().
+5. Calculate width using right - left.
+6. Calculate area using height × width.
+7. Update maximum using Math.max().
+8. Move the pointer with smaller height.
+9. Stop when left >= right.
+
+## 8. Main Logic in One Line
+
+Calculate Area → Update Maximum → Move Smaller Height Pointer.
+
