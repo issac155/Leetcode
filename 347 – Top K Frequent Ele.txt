@@ -1,0 +1,332 @@
+# LeetCode 347 – Top K Frequent Elements
+
+## 1. Problem
+
+Given an integer array `nums` and an integer `k`, return the `k` most frequent elements.
+
+Meaning:
+Find the numbers that appear most frequently in the array and return the top K numbers.
+
+## 2. Example
+
+Input:
+
+```java
+nums = [4,4,4,5,5,6,7,4,4,2,7,2,9,1,1]
+k = 2
+```
+
+Frequency:
+
+```text
+4 -> 5 times
+5 -> 2 times
+7 -> 2 times
+2 -> 2 times
+1 -> 2 times
+6 -> 1 time
+9 -> 1 time
+```
+
+Output (one valid answer):
+
+```java
+[4, 5]
+```
+
+Note: 5, 7, 2 and 1 have the same frequency. Any one of them can be the second element.
+
+## 3. Java Solution
+
+```java
+import java.util.*;
+
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+
+        // Step 1: Count frequency
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int n : nums) {
+            map.put(n, map.getOrDefault(n, 0) + 1);
+        }
+
+        // Step 2: Create Min Heap
+        PriorityQueue<Integer> pq = new PriorityQueue<>(
+            (a, b) -> map.get(a) - map.get(b)
+        );
+
+        // Step 3: Maintain top K elements
+        for (int num : map.keySet()) {
+
+            pq.offer(num);
+
+            if (pq.size() > k) {
+                pq.poll();
+            }
+        }
+
+        // Step 4: Store result
+        int[] result = new int[k];
+
+        for (int i = 0; i < k; i++) {
+            result[i] = pq.poll();
+        }
+
+        return result;
+    }
+}
+```
+
+## 4. Step-by-Step Explanation
+
+### Step 1: HashMap
+
+```java
+Map<Integer, Integer> map = new HashMap<>();
+
+for (int n : nums) {
+    map.put(n, map.getOrDefault(n, 0) + 1);
+}
+```
+
+Purpose: Count how many times each number appears.
+
+`getOrDefault(n, 0)`:
+- If the number exists, get its current frequency.
+- If the number does not exist, return 0.
+
+`+ 1` increases the frequency by one.
+
+Example:
+
+```text
+{4=5, 5=2, 6=1, 7=2, 2=2, 9=1, 1=2}
+```
+
+### Step 2: PriorityQueue
+
+```java
+PriorityQueue<Integer> pq = new PriorityQueue<>(
+    (a, b) -> map.get(a) - map.get(b)
+);
+```
+
+Purpose: Create a Min Heap based on frequency.
+
+Important:
+- PriorityQueue stores only Integer keys (numbers).
+- Frequency values are stored in HashMap.
+- Comparator uses HashMap to compare frequencies.
+
+Comparator:
+
+```java
+(a, b) -> map.get(a) - map.get(b)
+```
+
+This arranges elements based on ascending frequency.
+
+Smallest frequency gets the highest removal priority.
+
+### Step 3: Add elements and maintain K
+
+```java
+for (int num : map.keySet()) {
+
+    pq.offer(num);
+
+    if (pq.size() > k) {
+        pq.poll();
+    }
+}
+```
+
+`map.keySet()`:
+Returns all unique numbers (keys) from HashMap.
+
+`pq.offer(num)`:
+Adds the number into PriorityQueue.
+
+`pq.size()`:
+Returns the current number of elements in PriorityQueue.
+
+`pq.poll()`:
+Removes the top element (smallest frequency in our Min Heap).
+
+Why use `pq.size() > k`?
+
+We need only K elements.
+
+If heap size exceeds K, remove the smallest-frequency element.
+
+Example:
+
+```text
+k = 2
+
+10 -> frequency 2
+20 -> frequency 3
+30 -> frequency 5
+```
+
+After adding 10:
+
+```text
+[10]
+```
+
+After adding 20:
+
+```text
+[10, 20]
+```
+
+After adding 30:
+
+```text
+[10, 20, 30]
+```
+
+Size = 3, k = 2.
+
+Since 3 > 2, `poll()` removes 10 (frequency 2).
+
+Remaining:
+
+```text
+20 -> frequency 3
+30 -> frequency 5
+```
+
+Now only the top 2 frequent elements remain.
+
+### Step 4: Store result
+
+```java
+int[] result = new int[k];
+
+for (int i = 0; i < k; i++) {
+    result[i] = pq.poll();
+}
+
+return result;
+```
+
+Create an array of size K.
+
+Remove the remaining K numbers from PriorityQueue and store them in result.
+
+Return the result array.
+
+Note: Output order does not matter in this problem.
+
+## 5. Important Java Methods
+
+| Method | Meaning |
+|---|---|
+| `map.put()` | Add or update key-value pair |
+| `map.get()` | Get value using key |
+| `map.getOrDefault()` | Get value or default value |
+| `map.keySet()` | Get all keys |
+| `pq.offer()` | Add element |
+| `pq.poll()` | Remove and return top element |
+| `pq.peek()` | View top element without removing |
+| `pq.size()` | Get number of elements |
+
+## 6. Important Concepts
+
+### HashMap
+Stores key-value pairs.
+
+Example:
+
+```text
+4 -> 5
+5 -> 2
+```
+
+### PriorityQueue
+Stores elements based on priority.
+
+In our code, it stores only numbers and uses HashMap frequencies to decide priority.
+
+### Min Heap
+Smallest frequency element comes first.
+
+### Comparator
+Defines how PriorityQueue compares elements.
+
+```java
+(a, b) -> map.get(a) - map.get(b)
+```
+
+### Why Min Heap?
+
+We want the K largest frequencies.
+
+So we remove the smallest frequency whenever the heap contains more than K elements.
+
+## 7. Common Mistake
+
+Wrong:
+
+```java
+if (pq.size() < k) {
+    pq.poll();
+}
+```
+
+Correct:
+
+```java
+if (pq.size() > k) {
+    pq.poll();
+}
+```
+
+Reason:
+
+- Size less than K: Keep adding elements.
+- Size equal to K: Keep all elements.
+- Size greater than K: Remove the smallest frequency element.
+
+## 8. Complexity Analysis
+
+Let n = total number of array elements.
+
+Time Complexity:
+
+```text
+HashMap frequency counting: O(n)
+
+PriorityQueue operations: O(n log k) 
+More precisely, O(u log k), where u is the number of unique elements.
+
+Result extraction: O(k)
+
+Overall: O(n + u log k + k)
+```
+
+Space Complexity:
+
+```text
+HashMap: O(u)
+PriorityQueue: O(k)
+Result array: O(k)
+
+Overall: O(n)
+```
+
+## 9. Remember the Logic
+
+1. Use HashMap to count frequency.
+2. Use Min Heap to maintain top K frequent elements.
+3. Add each unique number using offer().
+4. If size > K, remove the smallest frequency using poll().
+5. Store the remaining K elements in result.
+6. Return result.
+
+**One-line interview explanation:**
+
+"I use a HashMap to count the frequency of each number and a Min Heap of size K to maintain the K most frequent elements. Whenever the heap size exceeds K, I remove the element with the smallest frequency."
